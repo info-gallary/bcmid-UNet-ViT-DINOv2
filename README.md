@@ -74,6 +74,15 @@ python scripts/02_train_cv.py --variant no_recon       # ablation: decoder witho
 python scripts/03_baselines.py                         # frozen-feature + logistic-regression baselines
 python scripts/04_report.py                            # metrics with CIs, figures, LaTeX tables and macros
 python scripts/05_qualitative.py                       # saliency and preprocessing figures, statistics
+python scripts/06_clinical.py                          # clinical operating points, BI-RADS contrasts (no retraining)
+```
+
+Optional blinded clinical review of the ultrasound annotations (calipers, text labels) inside the scan area:
+
+```bash
+python tools/make_clinical_review_kit.py               # blinded PDF + worksheets in ~/bcmid_work/clinical_review/reviewer
+# the reviewer fills in us_frames.csv and studies.csv following tools/REVIEW_PROTOCOL.md, then:
+python scripts/07_annotation.py                        # marks vs label, AUROC in studies without marks
 ```
 
 Training one variant takes about 30 minutes on a 6 GB laptop GPU. Each fold is checkpointed, so an
