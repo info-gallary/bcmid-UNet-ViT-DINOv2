@@ -167,3 +167,8 @@ Youden threshold; the test fold is scored once. Metrics are computed on pooled o
 The mammograms and ultrasound frames shown on this page come from BCMID (Seddik Tawfik et al., Zenodo, 2026,
 [doi:10.5281/zenodo.19402690](https://doi.org/10.5281/zenodo.19402690)), licensed under CC BY 4.0, and are
 shown cropped and intensity-normalised.
+
+## License
+
+The code is released under the [MIT License](LICENSE). BCMID itself is not included and stays under its own
+CC BY 4.0 licence.
