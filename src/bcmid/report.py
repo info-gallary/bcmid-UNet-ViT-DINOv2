@@ -239,7 +239,10 @@ def fig_calibration_birads(summary, oof):
             xs.append(p[m].mean()); ys.append(y[m].mean()); ns.append(int(m.sum()))
     a.plot(xs, ys, color=COLORS["fused"], lw=1.4, marker="o", ms=5, mec="white", mew=1)
     for x_, y_, n_ in zip(xs, ys, ns):
-        a.annotate(f"n={n_}", (x_, y_), textcoords="offset points", xytext=(5, -9), fontsize=6.5, color="#52514e")
+        # Above the diagonal the label goes up-left, below it down-right, so it never sits on the diagonal.
+        above = y_ > x_
+        a.annotate(f"n={n_}", (x_, y_), textcoords="offset points", xytext=(-5, 4) if above else (6, -3),
+                   ha="right" if above else "left", va="bottom" if above else "top", fontsize=6.5, color="#52514e")
     m = summary["models"]["full"]["heads"]["fused"]
     a.set(xlabel="Mean predicted probability", ylabel="Observed fraction positive", xlim=(0, 1), ylim=(-0.02, 1.02),
           title=f"(a) Calibration (ECE {m['ece'][0]:.3f}, Brier {m['brier'][0]:.3f})")
