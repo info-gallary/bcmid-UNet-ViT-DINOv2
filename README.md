@@ -1,4 +1,8 @@
-# ViT-UNet MIL on BCMID
+# Reading the images or the filing? A ViT–U-Net multiple-instance benchmark, shortcut audit and clinically framed evaluation for paired mammography and ultrasound
+
+Nisarg Vashi, Dishant Sarkale, Heli Shah, Rachna Vashi. Manuscript submitted for publication, November 2026.
+
+This repository holds the code, fold assignments and predictions behind the paper.
 
 Study-level prediction of a suspicious BI-RADS assessment (categories 4-6 vs 1-3) from paired mammography and
 ultrasound, on the public [BCMID dataset](https://doi.org/10.5281/zenodo.19402690) (CC BY 4.0).

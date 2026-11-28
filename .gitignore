@@ -8,6 +8,29 @@ venv/
 # The manuscript and its generated figures/tables stay local
 paper/
 
+# Manuscript and review files, wherever they end up
+*.tex
+*.bib
+*.bbl
+*.pdf
+*.doc
+*.docx
+*.xlsx
+
+# LaTeX build output and temporary files
+*.aux
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.tmp
+*.bak
+~$*
+
+# Secrets and local tool settings
+.env
+.claude/
+
 # Streamlit
 .streamlit/secrets.toml
 
