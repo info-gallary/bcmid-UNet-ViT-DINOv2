@@ -15,14 +15,19 @@ US_CACHE_HW = (504, 672)
 
 _MG_RE = re.compile(r"_(L|R)_(CC|MLO|UNK)(?:_|$)")
 _US_RE = re.compile(r"_US_(L|R|UNK)(?:_|$)")
-_ID_RE = re.compile(r"^(\d+y\d{2})1$")
+_ID_RE = re.compile(r"^0*(\d+)y\d{2,3}$")
 
 
 def group_id(patient_id):
     """Map a study entry to the woman it belongs to.
 
-    A few women have a second entry for the contralateral breast whose ID is the
-    base ID with an extra trailing '1' (e.g. 01566y21 / 01566y211).
+    Entry codes have the form <number>y<two digits>. Entries are treated as the same woman when their numbers
+    agree once leading zeros are dropped, whatever follows the 'y'. This covers the second entry for the
+    contralateral breast, which repeats the code with an extra trailing '1' (01566y21 / 01566y211), and entries
+    that share a number but differ in the two digits after 'y' (0323y15 / 0323y18; 00263y23 / 0263y19), which
+    appear to be visits in different years. The rule is conservative: it can only merge entries, so two
+    different women with the same number would be kept in the same fold, never split across folds. It yields
+    323 women for the 332 entries, the number of patients reported for BCMID by Nouman and Haraguchi (2026).
     """
     m = _ID_RE.match(patient_id)
     return m.group(1) if m else patient_id

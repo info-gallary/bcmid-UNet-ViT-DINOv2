@@ -1,0 +1,68 @@
+{
+ "variant": "xcl",
+ "encoders": [
+  "dinov3_s",
+  "dinov2_s"
+ ],
+ "seed": 5,
+ "cfg": {},
+ "retrieval": [
+  {
+   "fold": 0,
+   "n": 66,
+   "top1": 0.0,
+   "top5": 0.07575757575757576,
+   "top1_within_pattern": 0.09090909090909091,
+   "chance_top1": 0.015151515151515152
+  },
+  {
+   "fold": 1,
+   "n": 66,
+   "top1": 0.030303030303030304,
+   "top5": 0.19696969696969696,
+   "top1_within_pattern": 0.19696969696969696,
+   "chance_top1": 0.015151515151515152
+  },
+  {
+   "fold": 2,
+   "n": 66,
+   "top1": 0.0,
+   "top5": 0.15151515151515152,
+   "top1_within_pattern": 0.13636363636363635,
+   "chance_top1": 0.015151515151515152
+  },
+  {
+   "fold": 3,
+   "n": 64,
+   "top1": 0.046875,
+   "top5": 0.109375,
+   "top1_within_pattern": 0.125,
+   "chance_top1": 0.015625
+  },
+  {
+   "fold": 4,
+   "n": 65,
+   "top1": 0.015384615384615385,
+   "top5": 0.12307692307692308,
+   "top1_within_pattern": 0.09230769230769231,
+   "chance_top1": 0.015384615384615385
+  }
+ ],
+ "hparams": {
+  "D_HID": 256,
+  "D_LAT": 128,
+  "DROP": 0.25,
+  "TAU": 0.1,
+  "LAMBDA_XM": 0.5,
+  "LAMBDA_CF": 0.5,
+  "STEPS": 300,
+  "LR": 0.001,
+  "WD": 0.01,
+  "N_ENSEMBLE": 5,
+  "P_FILING": 0.5,
+  "P_REMOVE": 0.5,
+  "P_PASTE": 0.25,
+  "P_CLEAN": 0.2,
+  "MIN_GROUP": 4
+ }
+}

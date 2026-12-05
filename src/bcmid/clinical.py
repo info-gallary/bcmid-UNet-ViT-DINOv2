@@ -52,14 +52,15 @@ def _load(key, kind):
 
 def triage_threshold(prob, y, target=TRIAGE_SENS):
     """Highest threshold whose sensitivity on (prob, y) is at least ``target``."""
-    fpr, tpr, thr = roc_curve(y, prob)
+    # drop_intermediate=False: the default drops points of the ROC curve, among them the threshold sought here
+    fpr, tpr, thr = roc_curve(y, prob, drop_intermediate=False)
     ok = np.where(tpr >= target - 1e-12)[0]
     return float(np.clip(thr[ok].max() if len(ok) else thr.min(), 0.0, 1.0))
 
 
 def rule_in_threshold(prob, y, target=RULE_IN_SPEC):
     """Lowest threshold whose specificity on (prob, y) is at least ``target``."""
-    fpr, tpr, thr = roc_curve(y, prob)
+    fpr, tpr, thr = roc_curve(y, prob, drop_intermediate=False)
     ok = np.where(fpr <= 1 - target + 1e-12)[0]
     return float(np.clip(thr[ok].min(), 0.0, 1.0))
 

@@ -221,5 +221,7 @@ class ViTUNetMIL(nn.Module):
             out[m] = {**enc, "att": att, "logit": logit}
         if len(pooled) == len(MODALITIES):
             with torch.autocast(device_type=pooled["MG"].device.type, enabled=False):
-                out["fused_logit"] = self.fusion(torch.cat([pooled[m] for m in MODALITIES], 1)).squeeze(-1)
+                study = torch.cat([pooled[m] for m in MODALITIES], 1)
+                out["study_emb"] = study
+                out["fused_logit"] = self.fusion(study).squeeze(-1)
         return out

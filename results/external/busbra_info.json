@@ -1,0 +1,7 @@
+{
+ "images_with_mask": 1875,
+ "median_overlap_control": 0.0,
+ "max_overlap_control": 0.8405287293250764,
+ "thr_full": 0.23777196888623678,
+ "thr_wimil": 0.21009908155295035
+}

@@ -1,30 +1,30 @@
 [
  {
   "case": "True positive (highest score)",
-  "patient_id": "04412y221",
-  "birads": 4,
-  "prob_fused": 0.9858105231265812,
-  "fold": 3
+  "patient_id": "00953y23",
+  "birads": 5,
+  "prob_fused": 0.9550835520525707,
+  "fold": 2
  },
  {
   "case": "True positive (median score)",
-  "patient_id": "01271y23",
-  "birads": 6,
-  "prob_fused": 0.7089785765135518,
-  "fold": 1
+  "patient_id": "00212y21",
+  "birads": 5,
+  "prob_fused": 0.7306007589701486,
+  "fold": 4
  },
  {
   "case": "False negative (lowest score)",
   "patient_id": "1196y19",
   "birads": 4,
-  "prob_fused": 0.0109217167667991,
-  "fold": 3
+  "prob_fused": 0.0048916843743831975,
+  "fold": 2
  },
  {
   "case": "False positive (highest score)",
-  "patient_id": "1000y17",
-  "birads": 2,
-  "prob_fused": 0.9801936288994908,
-  "fold": 3
+  "patient_id": "02264y20",
+  "birads": 3,
+  "prob_fused": 0.7526288875811818,
+  "fold": 0
  }
 ]

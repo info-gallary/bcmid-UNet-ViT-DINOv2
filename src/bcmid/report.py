@@ -14,7 +14,7 @@ from .data import load_tables
 from .metrics import bootstrap_ci, paired_bootstrap_delta
 
 MODELS = {                       # fixed order: colour and row position follow the model, not its rank
-    "full": "ViT-UNet MIL (proposed)",
+    "full": "ViT-UNet MIL (image model)",
     "no_recon": "w/o masked reconstruction",
     "no_decoder": "w/o U-Net decoder (ViT-MIL)",
     "frozen": "w/ fully frozen encoder",
@@ -289,7 +289,7 @@ def fig_audit(summary):
     """AUROC of the image models and of the pixel-free control inside acquisition-homogeneous subsets."""
     import matplotlib.pyplot as plt
     rows = summary["confounders"]["subgroups"]
-    series = [("full:fused", "ViT-UNet MIL (proposed)", "#2a78d6", "o"),
+    series = [("full:fused", "ViT-UNet MIL (image model)", "#2a78d6", "o"),
               ("dinov2_lr:fused", "DINOv2 features + LR", "#1baf7a", "s"),
               ("metadata_lr:fused", "Metadata only (no pixels)", "#eb6834", "D")]
     series = [s for s in series if any(s[0] in r["auroc"] for r in rows)]

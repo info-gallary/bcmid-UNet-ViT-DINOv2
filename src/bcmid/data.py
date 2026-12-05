@@ -15,9 +15,16 @@ _FILES = {"MG": "mg.npy", "US": "us.npy"}
 
 
 def load_tables(cache=None):
+    """Manifest and study table of the image cache. The woman each study belongs to is derived again from the
+    study code, so a cache built with an older grouping rule follows the current one."""
+    from .preprocess import group_id
+
     cache = cache or paths.CACHE
     kw = dict(dtype={"patient_id": str, "group_id": str}, keep_default_na=False)
-    return pd.read_csv(cache / "manifest.csv", **kw), pd.read_csv(cache / "patients.csv", **kw)
+    manifest, patients = pd.read_csv(cache / "manifest.csv", **kw), pd.read_csv(cache / "patients.csv", **kw)
+    for df in (manifest, patients):
+        df["group_id"] = df.patient_id.map(group_id)
+    return manifest, patients
 
 
 def resize_u8(arr, hw, device, chunk=128):

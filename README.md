@@ -1,6 +1,6 @@
-# Reading the images or the filing? A ViT–U-Net multiple-instance benchmark, shortcut audit and clinically framed evaluation for paired mammography and ultrasound
+# The workflow knows the diagnosis: label leakage through filing, acquisition and operator marks in multimodal breast imaging AI
 
-Nisarg Vashi, Dishant Sarkale, Heli Shah, Rachna Vashi. Manuscript submitted for publication, November 2026.
+Nisarg Vashi, Dishant Sarkale, Heli Shah, Rachna Vashi. Manuscript in preparation, November 2026.
 
 This repository holds the code, fold assignments and predictions behind the paper.
 
@@ -17,6 +17,15 @@ ultrasound, on the public [BCMID dataset](https://doi.org/10.5281/zenodo.1940269
 - `paper/` – not in this repository; steps 4 and 5 write figures, LaTeX tables and number macros here
 
 **Research prototype. Not a medical device and not for clinical use.**
+
+## Main idea
+
+In BCMID the label leaks through the examination workflow: how a study was filed (one breast or both), how many
+ultrasound frames were stored, and what the operator marked on them (Doppler boxes, coloured calipers). A model that
+never sees a pixel exploits this. **WI-MIL** (workflow-invariant multiple-instance learning, `src/bcmid/wimil.py`)
+trains on counterfactuals of each study's own workflow and penalises changes of its representation.
+
+![AUROC lost when workflow cues are removed, by training strategy](docs/figures/fig_reliance.png)
 
 ## Model
 
@@ -79,6 +88,17 @@ python scripts/03_baselines.py                         # frozen-feature + logist
 python scripts/04_report.py                            # metrics with CIs, figures, LaTeX tables and macros
 python scripts/05_qualitative.py                       # saliency and preprocessing figures, statistics
 python scripts/06_clinical.py                          # clinical operating points, BI-RADS contrasts (no retraining)
+python scripts/09_overlay.py --device cuda             # inpaint colour overlays on ultrasound vs shape-matched control
+python scripts/10_workflow.py --device cuda            # workflow counterfactuals: one breast, one ultrasound frame
+# repeat 09/10 with --variant <name> for the other trained variants and seeds
+python scripts/02_train_cv.py --variant restricted_train   # mitigation: train on acquisition-homogeneous studies only
+python scripts/02_train_cv.py --variant reweighted     # mitigation: metadata-balanced inverse-propensity weights
+python scripts/02_train_cv.py --variant full --seed 1  # repeated CV (also seed 2, no_decoder, and 03_baselines.py --seed 1/2)
+python scripts/02_train_cv.py --variant wimil          # workflow-invariant training (also wimil_noinv, wimil_norw, --seed 1/2)
+python scripts/11_representation.py                    # linear probes, counterfactual shift, t-SNE of study embeddings
+python scripts/12_xai.py                               # occlusion attribution on ultrasound frames
+python scripts/08_robustness.py                        # seeds, mitigation, overlay and workflow summaries
+python scripts/13_figures_workflow.py                  # learning-dynamics, representation, attribution, reliance figures
 ```
 
 Optional blinded clinical review of the ultrasound annotations (calipers, text labels) inside the scan area:
@@ -94,40 +114,50 @@ interrupted run resumes where it stopped.
 
 ## Results in brief
 
-Pooled out-of-fold predictions, 327 labelled studies (63 positive), 95% bootstrap confidence intervals.
-Full tables are in `results/metrics_table.csv` and `results/summary.json`.
+Pooled out-of-fold predictions, 327 labelled studies (63 positive) from 323 women, 95% bootstrap confidence
+intervals, first random partition. Full tables are in `results/metrics_table.csv`, `results/summary.json` and
+`results/robustness.json`.
 
 | Model (fusion of mammography + ultrasound) | AUROC |
 | --- | --- |
-| ViT-UNet MIL (proposed) | 0.879 (0.820-0.933) |
-| without masked reconstruction | 0.874 (0.812-0.932) |
-| without U-Net decoder (ViT + MIL) | 0.873 (0.811-0.932) |
-| DINOv2 ViT-S/14 features + logistic regression | 0.824 (0.761-0.884) |
-| ResNet-50 features + logistic regression | 0.738 (0.657-0.815) |
-| **Metadata only, no pixels** + logistic regression | 0.866 (0.821-0.905) |
+| ViT-UNet MIL, standard training | 0.852 (0.794-0.908) |
+| ViT-UNet MIL, WI-MIL training | 0.858 |
+| without masked reconstruction | 0.844 (0.777-0.905) |
+| without U-Net decoder (ViT + MIL) | 0.842 (0.774-0.907) |
+| DINOv2 ViT-S/14 features + logistic regression | 0.792 (0.728-0.854) |
+| ResNet-50 features + logistic regression | 0.730 (0.659-0.802) |
+| **Metadata only, no pixels** + logistic regression | 0.832 (0.784-0.878) |
 
 ![AUROC with 95% confidence intervals for the proposed model, its ablations and the baselines](docs/figures/fig_models.png)
 
-Three things to know before using these numbers.
+Four things to know before using these numbers.
 
 ### 1. The label is partly encoded in how studies were filed
 
 All 142 bilateral (4-view) mammography studies are negative, all 78 studies with untagged ultrasound files
 are negative, and the digital mammography system is 50% positive against 16% on film. A model that sees no
-pixel reaches AUROC 0.866.
+pixel reaches AUROC 0.832, and on one of three random partitions it scored higher than the image model.
 
 ### 2. The image model is clearly better only inside acquisition-homogeneous subsets
 
-Restricted to unilateral, film, side-tagged studies (166 studies, 49 positive), the proposed model scores
-0.867 (0.792-0.937) against 0.655 (0.563-0.748) for metadata. On all studies the two are indistinguishable.
+Restricted to unilateral, film, side-tagged studies (166 studies, 49 positive), the standard model scores
+0.843 (0.768-0.914) against 0.573 (0.477-0.671) for metadata. On all studies the two are indistinguishable.
 
-![AUROC of the proposed model, the DINOv2 baseline and the metadata-only baseline inside acquisition-homogeneous subsets](docs/figures/fig_audit.png)
+![AUROC inside acquisition-homogeneous subsets](docs/figures/fig_audit.png)
 
-### 3. The U-Net decoder does not measurably help here
+### 3. WI-MIL is less sensitive to the workflow at the same accuracy
 
-Removing it changes AUROC by 0.006 (95% CI -0.017 to +0.028). Its saliency maps are nearly uniform over the
-tissue: the 10% most salient pixels carry about 12% of the weight, where 10% would be perfectly uniform. They
-show where the model pools from and are not lesion maps. BCMID has no lesion masks to train the decoder on.
+Over three random partitions WI-MIL matched standard training (mean AUROC 0.859 for both). Removing the workflow
+cues from held-out studies moved its predicted probabilities by 0.026 on average against 0.045. The AUROC lost by
+removing them was smaller on average (0.021 against 0.034) but not in every partition. It does not blind the
+representation to what the workflow accompanies, and does not address the scanner system. Metadata-balanced
+reweighting did not reduce the reliance.
+
+### 4. The U-Net decoder does not measurably help here
+
+Removing it changes AUROC by 0.010 (95% CI -0.023 to +0.043), and the sign changes between partitions. Its
+saliency maps carry little spatial information and are not lesion maps. BCMID has no lesion masks to train the
+decoder on.
 
 The four held-out studies below were chosen by a fixed rule (highest- and median-scoring true positive,
 lowest-scoring false negative, highest-scoring false positive), each scored by the fold model that never saw
@@ -137,8 +167,8 @@ it. The orange tint is the saliency map, stretched per image for display.
 
 ### Calibration and BI-RADS categories
 
-After Platt scaling on the validation splits, the fused probabilities have a Brier score of 0.086 and an
-expected calibration error of 0.040. The model was trained on the binary label only, yet the median predicted
+After Platt scaling on the validation splits, the fused probabilities have a Brier score of 0.100 and an
+expected calibration error of 0.034. The model was trained on the binary label only, yet the median predicted
 probability rises with the BI-RADS category from 1 to 5.
 
 ![Reliability diagram of the fused head, and out-of-fold predicted probability by BI-RADS category](docs/figures/fig_calibration_birads.png)
@@ -161,7 +191,10 @@ and the manuscript itself is not part of this repository.
 
 ## Evaluation protocol in one paragraph
 
-Five-fold cross-validation, stratified by label and grouped by woman (a few women have one entry per breast).
+Five-fold cross-validation, stratified by label and grouped by woman. Entries whose codes share a number once
+leading zeros are dropped are treated as one woman: three women have one entry per breast (01566y21 / 01566y211)
+and six codes recur with different two-digit suffixes (0323y15 / 0323y18), apparently repeat examinations. This
+gives 323 women for 332 entries.
 Inside each training part, 20% of the studies are held out for epoch selection, Platt calibration and the
 Youden threshold; the test fold is scored once. Metrics are computed on pooled out-of-fold predictions with
 2,000-sample bootstrap confidence intervals. Hyperparameters were fixed in advance and not tuned on test folds.

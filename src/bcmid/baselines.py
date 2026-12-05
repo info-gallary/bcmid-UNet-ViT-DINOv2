@@ -117,7 +117,7 @@ def run(key, device=None, seed=0, log=print):
     preds = pd.concat(frames, ignore_index=True)
     _, patients = load_tables()
     preds = preds.merge(patients[["patient_id", "group_id", "birads", "category", "label"]], on="patient_id")
-    out = paths.RESULTS / key
+    out = paths.RESULTS / (key if seed == 0 else f"{key}_seed{seed}")
     out.mkdir(parents=True, exist_ok=True)
     preds[preds.split == "test"].drop(columns="split").to_csv(out / "oof_predictions.csv", index=False)
     preds[preds.split == "val"].drop(columns="split").to_csv(out / "val_predictions.csv", index=False)

@@ -17,6 +17,7 @@ from bcmid import baselines
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=sorted(baselines.KEYS), default=None)
+    ap.add_argument("--seed", type=int, default=0, help="must match the seed of the deep runs it is compared with")
     args = ap.parse_args()
     for key in ([args.only] if args.only else baselines.KEYS):
-        baselines.run(key, log=lambda s: print(s, flush=True))
+        baselines.run(key, seed=args.seed, log=lambda s: print(s, flush=True))

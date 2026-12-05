@@ -1,0 +1,247 @@
+{
+ "matrix: BCMID -> BCMID": [
+  0.80002405002405,
+  0.7314988275646808,
+  0.8622070591103087
+ ],
+ "matrix: BCMID -> BUS-BRA": [
+  0.6899248351719557,
+  0.65587636115678,
+  0.7234366377374811
+ ],
+ "matrix: BCMID -> BrEaST": [
+  0.6477008524928959,
+  0.5811664454831291,
+  0.7134907953326307
+ ],
+ "matrix: BUS-BRA -> BCMID": [
+  0.6277056277056277,
+  0.5549196768071829,
+  0.7034273576066414
+ ],
+ "matrix: BUS-BRA -> BUS-BRA": [
+  0.880983622491131,
+  0.8583313728057184,
+  0.9027947612691062
+ ],
+ "matrix: BUS-BRA -> BrEaST": [
+  0.7563291139240506,
+  0.696343201754386,
+  0.8132583493685468
+ ],
+ "matrix: BrEaST -> BCMID": [
+  0.5915103415103415,
+  0.5239092509898561,
+  0.6612462751301991
+ ],
+ "matrix: BrEaST -> BUS-BRA": [
+  0.762603068150524,
+  0.7305847348671343,
+  0.7942682872733129
+ ],
+ "matrix: BrEaST -> BrEaST": [
+  0.8053474554378713,
+  0.7513254390096212,
+  0.854025970070226
+ ],
+ "label: BUS-BRA trained on BI-RADS>=4 -> BrEaST (biopsy)": [
+  0.715771118574012,
+  0.6508743003971416,
+  0.7738250946889379
+ ],
+ "label: BrEaST trained on BI-RADS>=4 -> BUS-BRA (biopsy)": [
+  0.7550663362006124,
+  0.7240603296373751,
+  0.7869603575577071
+ ],
+ "label: BCMID -> BUS-BRA (BI-RADS>=4)": [
+  0.6611832838247933,
+  0.6259687554307573,
+  0.694987210534252
+ ],
+ "label: BCMID -> BrEaST (BI-RADS>=4)": [
+  0.6521507422915874,
+  0.5762347727567997,
+  0.726428478412886
+ ],
+ "size: BUS-BRA cut to BCMID size, biopsy label -> BrEaST": [
+  0.7555218289847586,
+  0.6968483595970033,
+  0.8064453629553088
+ ],
+ "size: BUS-BRA cut to BCMID size, BI-RADS>=4 label -> BrEaST": [
+  0.7240667786101782,
+  0.6174115215706536,
+  0.7881038491345905
+ ],
+ "scanner: BUS-BRA GE Logiq 7 -> GE Logiq 5 (n=488/490)": [
+  0.861816326530612,
+  0.8253189121469334,
+  0.8981191273821191
+ ],
+ "scanner: BUS-BRA GE Logiq 5 -> GE Logiq 7 (n=490/488)": [
+  0.8668300188044904,
+  0.8310515069148845,
+  0.8970393093057187
+ ],
+ "leak: BCMID marks inpainted -> BUS-BRA": [
+  0.7103157246764186,
+  0.6763196927937138,
+  0.7432315203960272
+ ],
+ "leak: BCMID marks inpainted -> BrEaST": [
+  0.6511237406354947,
+  0.5806254708292257,
+  0.7143356440624492
+ ],
+ "leak: BCMID homogeneous studies only -> BUS-BRA": [
+  0.6757099350407413,
+  0.6410558715368118,
+  0.7121599568083155
+ ],
+ "leak: BCMID homogeneous studies only -> BrEaST": [
+  0.6518341513820718,
+  0.5853937126153969,
+  0.7185705382764077
+ ],
+ "leak: BCMID homogeneous + marks inpainted -> BUS-BRA": [
+  0.7102306782653772,
+  0.6768188964989588,
+  0.7449512467361497
+ ],
+ "leak: BCMID homogeneous + marks inpainted -> BrEaST": [
+  0.662425729785585,
+  0.5928051950965533,
+  0.7258890678740524
+ ],
+ "mixing (each cohort standardised by itself): BUS-BRA -> BrEaST": [
+  0.7610436579695169,
+  0.7024283044633273,
+  0.8179431559604736
+ ],
+ "mixing (each cohort standardised by itself): BUS-BRA + BCMID -> BrEaST": [
+  0.7238439679669336,
+  0.6623687036055144,
+  0.780978457498541
+ ],
+ "mixing (each cohort standardised by itself): BrEaST -> BUS-BRA": [
+  0.7549893894477653,
+  0.7233121336012268,
+  0.7876814208269766
+ ],
+ "mixing (each cohort standardised by itself): BrEaST + BCMID -> BUS-BRA": [
+  0.7537015437948518,
+  0.7213353308007152,
+  0.7875407506608957
+ ],
+ "mixing (each cohort standardised by itself): BCMID -> BUS-BRA": [
+  0.6887584843919587,
+  0.6554496029342858,
+  0.7235054730167093
+ ],
+ "mixing (each cohort standardised by itself): BCMID -> BrEaST": [
+  0.6414363213639886,
+  0.5741660404324703,
+  0.7062123984663877
+ ],
+ "mixing (each cohort standardised by itself): BUS-BRA + BrEaST -> BCMID": [
+  0.5842953342953343,
+  0.507783633296016,
+  0.6626250182201442
+ ],
+ "task: BCMID BI-RADS 1 vs 4-6 (50/63) -> BUS-BRA": [
+  0.6326683513955711,
+  0.5968780276727627,
+  0.670578633772722
+ ],
+ "task: BCMID BI-RADS 1 vs 4-6 (50/63) -> BrEaST": [
+  0.5394600878326014,
+  0.4644135124278589,
+  0.6133425006366182
+ ],
+ "task: BCMID BI-RADS 2-3 vs 4-6 (214/63) -> BUS-BRA": [
+  0.6963883624111062,
+  0.6623059040342246,
+  0.7313417619634686
+ ],
+ "task: BCMID BI-RADS 2-3 vs 4-6 (214/63) -> BrEaST": [
+  0.66500904159132,
+  0.5991660158488745,
+  0.7293347797184926
+ ],
+ "task: BCMID BI-RADS 3 vs 4-6 (47/63) -> BUS-BRA": [
+  0.6799217573018419,
+  0.6461325634037657,
+  0.7130506652009275
+ ],
+ "task: BCMID BI-RADS 3 vs 4-6 (47/63) -> BrEaST": [
+  0.6837380521828985,
+  0.6188004063589239,
+  0.7445025815267892
+ ],
+ "task: BCMID frames the operator marked only, marks inpainted (198/57) -> BUS-BRA": [
+  0.7386888273314866,
+  0.7071419230882037,
+  0.7705473027459412
+ ],
+ "task: BCMID frames the operator marked only, marks inpainted (198/57) -> BrEaST": [
+  0.6665590286747611,
+  0.6006756357932332,
+  0.7319646300895261
+ ],
+ "frames: studies with a mark, all frames, marks erased -> BUS-BRA": [
+  0.7356838541413552,
+  0.7041593054900492,
+  0.7679090331370951
+ ],
+ "frames: same studies, marked frames only, paired difference -> BUS-BRA": [
+  0.003004973190131377,
+  -0.00691927429254822,
+  0.013099365148479527
+ ],
+ "frames: studies with both kinds, marked frames only, paired difference -> BUS-BRA": [
+  0.038169639241224074,
+  0.020828185699952134,
+  0.05528668111012387
+ ],
+ "frames: studies with both kinds, unmarked frames only, paired difference -> BUS-BRA": [
+  -0.07657011874098907,
+  -0.10169066572810458,
+  -0.05185105837068394
+ ],
+ "frames: studies with a mark, all frames, marks erased -> BrEaST": [
+  0.6937483854301214,
+  0.6305659055671728,
+  0.755133582897204
+ ],
+ "frames: same studies, marked frames only, paired difference -> BrEaST": [
+  -0.027189356755360272,
+  -0.048750030130828,
+  -0.006765375251997972
+ ],
+ "frames: studies with both kinds, marked frames only, paired difference -> BrEaST": [
+  -0.04850167915267367,
+  -0.10407652763902751,
+  0.005490616117027399
+ ],
+ "frames: studies with both kinds, unmarked frames only, paired difference -> BrEaST": [
+  -0.01646861276156031,
+  -0.06698599039121653,
+  0.03283872449330662
+ ],
+ "mammography: BCMID -> CMMD D1": [
+  0.6505916309685508,
+  0.6184372797469668,
+  0.682304591907716
+ ],
+ "mammography: CMMD D1 -> BCMID": [
+  0.7317821067821069,
+  0.6416863710644474,
+  0.8132387479437959
+ ],
+ "mammography: BCMID -> CMMD D1, each standardised by itself": [
+  0.6510389457736914,
+  0.6191726266906153,
+  0.6826500094100351
+ ]
+}
